@@ -48,7 +48,7 @@ jobs:
         run: mvn -Dgithub.token=${{ secrets.GITHUB_TOKEN }} -B package -D skipTests
 
       - name: Build and push Docker image
-        uses: nais/docker-build-push@588f76a6f45aeb1e75d5e8417ec6ef6d79b2b39f # ratchet:nais/docker-build-push@v0
+        uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef # ratchet:nais/docker-build-push@v1.0.1
         id: docker-build-push
         with:
           team: obo
@@ -91,7 +91,7 @@ jobs:
           VAR: image=${{ needs.test-build-and-push.outputs.image }}
 
       - name: Create release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # ratchet:softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # ratchet:softprops/action-gh-release@v3.0.5
         with:
           name: Release to prod
           tag_name: release/prod@${{ env.IMAGE_TAG }}
