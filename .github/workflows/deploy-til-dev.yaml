@@ -1,7 +1,9 @@
 name: Deploy til dev
 on:
   workflow_dispatch:
-
+concurrency:
+  group: deploy-application
+  queue: max
 env:
   IMAGE_TAG: ${{ github.sha }}
   IMAGE: ghcr.io/${{ github.repository }}/veilarboppgave
