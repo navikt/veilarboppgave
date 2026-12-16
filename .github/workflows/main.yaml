@@ -94,7 +94,7 @@ jobs:
           VAR: image=${{ needs.test-build-and-push.outputs.image }}
 
       - name: Create release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # ratchet:softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # ratchet:softprops/action-gh-release@v3.0.6
         with:
           name: Release to prod
           tag_name: release/prod@${{ env.IMAGE_TAG }}
